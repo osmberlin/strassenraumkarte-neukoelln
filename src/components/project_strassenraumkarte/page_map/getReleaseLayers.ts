@@ -45,8 +45,10 @@ const loadReleaseLayers = async () => {
     .map(({ id, data }, index, sorted): MapLayerConfig => ({
       id,
       group: data.map,
-      // "Straßenraumkarte 2026/10"
-      title: `${groupTitles[data.map]} ${data.dataDate.toISOString().slice(0, 7).replace('-', '/')}`,
+      // `title` from the release file, else e.g. "Straßenraumkarte 2026/10"
+      title:
+        data.title ??
+        `${groupTitles[data.map]} ${data.dataDate.toISOString().slice(0, 7).replace('-', '/')}`,
       tiles: data.tiles,
       minNativeZoom: data.minNativeZoom,
       maxNativeZoom: data.maxNativeZoom,

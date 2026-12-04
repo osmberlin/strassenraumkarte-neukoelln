@@ -29,11 +29,14 @@ export const parseHash = (hash: string): HashLocation | undefined => {
 export const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), max)
 
-/** Keep a (hash) location inside the map limits, so URL and edit links match what the map shows */
+/**
+ * Keep a (hash) location inside the map limits, so URL and edit links match what the map shows.
+ * The zoom is rounded, because the map only shows integer zoom levels (sharp raster tiles).
+ */
 export const clampLocation = (location: HashLocation, { bounds, minZoom, maxZoom }: MapLimits) => {
   const [west, south, east, north] = bounds
   return {
-    zoom: clamp(location.zoom, minZoom, maxZoom),
+    zoom: clamp(Math.round(location.zoom), minZoom, maxZoom),
     latitude: clamp(location.latitude, south, north),
     longitude: clamp(location.longitude, west, east),
   }

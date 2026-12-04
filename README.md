@@ -43,19 +43,19 @@ Push to `main`. The GitHub Action (`.github/workflows/deploy.yml`) builds the pa
 
 ## Map and tile releases
 
-Every rendered data state of a map is a "release", e.g. `release01` (jpg, Datenstand 2024-04-02) and `release02` (webp, new renderer, Datenstand 2026-10-14).
+Every rendered data state of a map is a "release", e.g. `release01` (jpg, Datenstand 2024-04-02) and `release02` (webp, new renderer, Datenstand 2026-12-02).
 Each release is one JSON file in `src/content/releases/` (schema: `cms/releasesAstro.ts`). The file name is the release id.
 
 **There is always one latest release per map**: the one with the newest `dataDate`. The map and all old URLs open the latest release; older releases stay available in the layer picker of the map ("Karte wechseln") and via `?map=<release id>`.
 
-Each release has its own `bounds` (`[west, south, east, north]`): no tiles are requested outside, and the map can not be moved outside while that release is shown (e.g. `release02` the inner city, `release01` only Neukölln). `minNativeZoom` is also the lowest map zoom for that release (the site minimum is z14; the 2024 jpg sets start at z15).
+Each release has its own `bounds` (`[west, south, east, north]`): no tiles are requested outside, and the map can not be moved outside while that release is shown (e.g. `release02` the inner city, `release01` only Neukölln). `minNativeZoom` is also the lowest map zoom for that release (the site minimum is z13, which `release02` uses; the 2024 jpg sets start at z15).
 
 `release01` loads from `https://tiles.osm-berlin.org/strassenraumkarte/` (jpg), `release02` from `…/strassenraumkarte/v2/` (webp). New releases should get their own folder on the tile server (e.g. `release03/`); moving an existing release is a one-line change of `tiles` in its JSON file.
 
 To add a release:
 
 1. Upload the tiles to a new folder (e.g. `release03/`) on the tile server.
-2. Add `src/content/releases/release03.json` with `map`, `dataDate` (Datenstand), `tiles`, `bounds` and optionally `note` and `aliases` (old `?map=` values).
+2. Add `src/content/releases/release03.json` with `map`, `dataDate` (Datenstand), `tiles`, `bounds` and optionally `title` (name in the layer picker, e.g. "Straßenraumkarte v3"), `note` and `aliases` (old `?map=` values).
 3. That's it: with the newest `dataDate` it becomes the latest release. Two releases of one map with the same newest `dataDate` fail the build.
 
 Background layers (OpenStreetMap, aerial images 2024 and 2026 from the Geoportal Berlin WMS) are defined in `src/components/project_strassenraumkarte/page_map/layers.ts`.
