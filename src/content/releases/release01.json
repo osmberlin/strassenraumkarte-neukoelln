@@ -1,5 +1,6 @@
 {
   "map": "micromap",
+  "title": "Straßenraumkarte v1 (2024)",
   "dataDate": "2024-04-02",
   "tiles": "https://tiles.osm-berlin.org/strassenraumkarte/{z}/{x}/{y}.jpg",
   "minNativeZoom": 15,

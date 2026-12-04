@@ -21,6 +21,8 @@ export const astroReleasesDefinition = defineCollection({
     bounds: z.tuple([z.number(), z.number(), z.number(), z.number()]),
     /** @desc Short hint shown below the selected release in the layer picker */
     note: z.string().optional(),
+    /** @desc Name in the layer picker, e.g. "Straßenraumkarte v2". Default: map name and month ("Straßenraumkarte 2026/10") */
+    title: z.string().optional(),
     /** @desc Old `?map=` values that should open this release, e.g. `micromap_preview` */
     aliases: z.array(z.string()).default([]),
     /** @desc Only listed in the layer picker when selected via URL */

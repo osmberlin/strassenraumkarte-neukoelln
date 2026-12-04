@@ -66,6 +66,97 @@ const HashChangeListener = ({ mapLoaded, bounds, minZoom, maxZoom }: HashChangeL
   return null
 }
 
+// Wheel distance (px) for one zoom level: one mouse wheel notch is ~50–120px, a trackpad swipe adds up
+const WHEEL_PX_PER_ZOOM_LEVEL = 50
+// A pause longer than this starts a new wheel gesture
+const WHEEL_GESTURE_RESET_MS = 200
+const ZOOM_ANIMATION_MS = 200
+
+const wheelDeltaInPixels = (event: WheelEvent) => {
+  if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) return event.deltaY * 40
+  if (event.deltaMode === WheelEvent.DOM_DELTA_PAGE) return event.deltaY * 800
+  return event.deltaY
+}
+
+/**
+ * Raster tiles are only sharp at integer zoom levels, so the map always rests on one
+ * (like Leaflet's `zoomSnap: 1`): the mouse wheel steps one level at a time, and every other
+ * fractional zoom (pinch, box zoom, double clicks during an animation) snaps to the nearest level.
+ */
+const IntegerZoom = ({ mapLoaded }: { mapLoaded: boolean }) => {
+  const { current: mapRef } = useMap()
+
+  useEffect(
+    function snapZoomToIntegers() {
+      if (!mapRef || !mapLoaded) return
+      const map = mapRef.getMap()
+      const container = map.getCanvasContainer()
+
+      let wheelPixels = 0
+      let lastWheelTime = 0
+      let wheelTargetZoom: number | undefined
+
+      const handleWheel = (event: WheelEvent) => {
+        event.preventDefault()
+        if (event.timeStamp - lastWheelTime > WHEEL_GESTURE_RESET_MS) wheelPixels = 0
+        lastWheelTime = event.timeStamp
+        wheelPixels += wheelDeltaInPixels(event)
+        if (Math.abs(wheelPixels) < WHEEL_PX_PER_ZOOM_LEVEL) return
+
+        const direction = wheelPixels < 0 ? 1 : -1
+        wheelPixels = 0
+        // Continue from the level we are already zooming to, so fast scrolling adds up
+        const fromZoom =
+          map.isZooming() && wheelTargetZoom !== undefined
+            ? wheelTargetZoom
+            : Math.round(map.getZoom())
+        const zoom = Math.min(Math.max(fromZoom + direction, map.getMinZoom()), map.getMaxZoom())
+        if (zoom === Math.round(map.getZoom()) && !map.isZooming()) return
+        wheelTargetZoom = zoom
+        const rect = container.getBoundingClientRect()
+        map.easeTo({
+          zoom,
+          around: map.unproject([event.clientX - rect.left, event.clientY - rect.top]),
+          duration: ZOOM_ANIMATION_MS,
+        })
+      }
+
+      let lastSnapTarget: number | undefined
+
+      const handleMoveEnd = () => {
+        // `moveend` also fires when an animation is interrupted by the next one; wait for the last
+        setTimeout(() => {
+          if (map.isMoving()) return
+          const zoom = map.getZoom()
+          if (Math.abs(zoom - Math.round(zoom)) < 1e-6) {
+            lastSnapTarget = undefined
+            return
+          }
+          // `maxBounds` can stop zooming out (screen wider than the release area), so if the last
+          // snap did not reach its level, zoom in to the next level instead of trying again
+          const roundedZoom = Math.round(zoom)
+          const snappedZoom = Math.min(
+            lastSnapTarget === roundedZoom ? Math.ceil(zoom) : roundedZoom,
+            Math.floor(map.getMaxZoom()),
+          )
+          lastSnapTarget = snappedZoom
+          map.easeTo({ zoom: snappedZoom, duration: ZOOM_ANIMATION_MS })
+        }, 0)
+      }
+
+      container.addEventListener('wheel', handleWheel, { passive: false })
+      map.on('moveend', handleMoveEnd)
+      return function removeIntegerZoom() {
+        container.removeEventListener('wheel', handleWheel)
+        map.off('moveend', handleMoveEnd)
+      }
+    },
+    [mapRef, mapLoaded],
+  )
+
+  return null
+}
+
 type Props = { layers: MapLayerConfig[] } & Omit<MapLimits, 'bounds'>
 
 export const StrassenraumkarteMap = ({ layers, minZoom, maxZoom }: Props) => {
@@ -121,6 +212,8 @@ export const StrassenraumkarteMap = ({ layers, minZoom, maxZoom }: Props) => {
       maxBounds={selectedLayer.bounds}
       mapStyle={mapStyle}
       style={{ width: '100%', height: '100%' }}
+      // Replaced by our own wheel handling that steps whole zoom levels, see `IntegerZoom`
+      scrollZoom={false}
       dragRotate={false}
       pitchWithRotate={false}
       touchPitch={false}
@@ -158,6 +251,7 @@ export const StrassenraumkarteMap = ({ layers, minZoom, maxZoom }: Props) => {
       <NavigationControl showCompass={false} position="top-right" />
       <AttributionControl compact={false} position="bottom-right" />
       <HashChangeListener mapLoaded={mapLoaded} {...limits} />
+      <IntegerZoom mapLoaded={mapLoaded} />
 
       <Overlay
         layers={layers}

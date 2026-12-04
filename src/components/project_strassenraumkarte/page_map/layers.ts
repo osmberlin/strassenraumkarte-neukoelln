@@ -8,7 +8,7 @@ export type MapLayerConfig = {
   /** @desc Also the `?map=<id>` URL param */
   id: string
   group: MapGroup
-  /** @desc Shown in the layer picker, e.g. "Straßenraumkarte 2026/10" */
+  /** @desc Shown in the layer picker, e.g. "Straßenraumkarte v2" */
   title: string
   tiles: string
   minNativeZoom: number

@@ -1,10 +1,11 @@
 {
   "map": "micromap",
-  "dataDate": "2026-10-14",
+  "title": "Straßenraumkarte v2",
+  "dataDate": "2026-12-02",
   "tiles": "https://tiles.osm-berlin.org/strassenraumkarte/v2/{z}/{x}/{y}.webp",
-  "minNativeZoom": 12,
+  "minNativeZoom": 13,
   "maxNativeZoom": 20,
-  "bounds": [13.274574, 52.443141, 13.484859, 52.558195],
+  "bounds": [13.229942, 52.418283, 13.542366, 52.582609],
   "aliases": ["micromap_preview"],
   "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap-Mitwirkende</a>, Bordsteinkanten: OpenStreetMap und Geoportal Berlin / ALKIS."
 }
