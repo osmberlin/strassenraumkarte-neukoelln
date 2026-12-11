@@ -1,0 +1,85 @@
+---
+title: 'Die Straßenraumkarte wurde erneuert!'
+menuTitle: 'Erneuerung: Version 2.0'
+pubDate: 2026-12-11T12:00:00.000Z
+author: 'Alex Seidel @Supaplex030'
+description: 'Neuer Kartenstil und neue Prozessierung mit osm2pgsql und PostGIS: Die Straßenraumkarte kann jetzt für jeden Ort der Welt erzeugt werden.'
+inMenu: true
+noindex: false
+language: de
+showToc: false
+image: ./social-sharing.jpg
+imageAlt: 'Ausschnitt der neuen Straßenraumkarte'
+---
+
+Die Straßenraumkarte (früher _Neuköllner_ oder _Berliner_ Straßenraumkarte) hat ein großes Update bekommen. Der Kartenstil wurde weiterentwickelt und unter der Haube ist fast alles neu: Statt Overpass und Python basiert die Karte jetzt auf osm2pgsql und einer SQL-/PostGIS-Prozessierung. Das ermöglicht eine deutlich effizientere Datenaufbereitung – vor allem aber ist die Straßenraumkarte nun nicht mehr an Neukölln oder Berlin gebunden, sondern kann für jeden beliebigen Ort auf der Welt erzeugt werden.
+
+<div class="not-prose my-6 grid grid-cols-2 gap-2">
+  <img src="/images/posts/strassenraumkarte-v2/example01.jpg" alt="Beispiel der Straßenraumkarte 1" class="block w-full rounded-sm" loading="lazy" />
+  <img src="/images/posts/strassenraumkarte-v2/example02.jpg" alt="Beispiel der Straßenraumkarte 2" class="block w-full rounded-sm" loading="lazy" />
+  <img src="/images/posts/strassenraumkarte-v2/example03.jpg" alt="Beispiel der Straßenraumkarte 3" class="block w-full rounded-sm" loading="lazy" />
+  <img src="/images/posts/strassenraumkarte-v2/example04.jpg" alt="Beispiel der Straßenraumkarte 4" class="block w-full rounded-sm" loading="lazy" />
+</div>
+
+## Vorab: Die Straßenraumkarte lebt von Details
+
+Die Straßenraumkarte ist ein Kartenstil für sehr detailliert gemappte Orte: Erfasste Fahrbahnflächen, detaillierte Straßenattribute (Anzahl der Fahrstreifen, `placement`, Abbiegespuren, Fahrspur- und Fahrbahnbreiten etc.), kleinteilige Landnutzung oder Gebäudeteile bereichern OSM und werden mit der Straßenraumkarte gut sichtbar.
+
+Wo Fahrbahnflächen in OSM noch fehlen, leitet die Karte nun generische Flächen aus den `highway`-Attributen ab. Das sieht nicht immer schön aus und ist auch nicht immer korrekt – aber versteht es als Einladung und Anreiz, die Daten vor Ort genauer und vollständiger zu erfassen.
+
+## Anschauen: Straßenraumkarte für Berlin
+
+Für einen großen Teil Berlins gibt es die neue Straßenraumkarte bereits fertig gerendert. Besonders gut funktioniert sie in Stadtteilen mit hohem Mapping-Detailgrad wie Neukölln.
+
+- **Karte für Berlin:** [https://strassenraumkarte.osm-berlin.org](https://strassenraumkarte.osm-berlin.org)
+
+## Nachmachen: Straßenraumkarte für euren Ort erstellen
+
+Die Datenprozessierung und der Kartenstil sind auf GitHub verfügbar. Ein bisschen technisches Wissen ist zwar für die Einrichtung weiterhin nötig, aber das meiste erledigen die Setup-Skripte. Wenn alles eingerichtet ist, geht das Rendern der Karte direkt über die Konsole oder im mitgelieferten lokalen Preview-Browser: Kartenausschnitt und einen dazu passenden Geofabrik-Extrakt (`.osm.pbf`) auswählen, Rendering starten – und das Ergebnis direkt im Preview-Browser ansehen. Auch druckfähige Exporte von Kartenausschnitten als Bilddateien sind möglich.
+
+Ein paar Straßenzüge sind in wenigen Minuten fertig. Ein Stadtteil oder eine mittelgroße Stadt benötigt auf Mittelklasse-Hardware etwa eine halbe Stunde. Den größten Teil der Zeit braucht das Rendering der Karte. Aber auch die Datenprozessierung (z. B. für die Generierung von Straßen- und Wegeflächen, Fahrbahnmarkierungen oder Gebäudeteilen) fällt ins Gewicht – immerhin knapp 30.000 Zeilen lua- und SQL-Code mit teils aufwendigen geometrischen PostGIS-Berechnungen.
+
+- **Repo auf GitHub:** [https://github.com/osmberlin/strassenraumkarte](https://github.com/osmberlin/strassenraumkarte)
+
+## Ausblick: Vieles ist möglich...
+
+Der Kartenstil arbeitet im Gegensatz zu den meisten anderen OSM-Karten mit rechenintensiven grafischen Effekten wie Texturen und Schatten – trotzdem ist es [möglich](https://github.com/osmberlin/strassenraumkarte/pull/7), die Karte künftig auch als Vector Tiles zu erzeugen. Mit Vektorkacheln könnten Kartenelemente außerdem interaktiv ausgewählt und begutachtet werden. Und auch sonst gibt es noch viel Potenzial für Weiterentwicklungen. Vielerorts sieht die Karte einfach merkwürdig aus (was nicht immer nur an ungenauen OSM-Daten liegt). Und neue Features bieten sich an: Wie wäre es zum Beispiel, wenn man irgendwann in Gebäude, unter Brücken oder in Tunnel „hineinschauen“ könnte – etwa dort, wo es Indoor-Mapping gibt?
+
+---
+
+## Die Karte: Was ist neu?
+
+Der Kartenstil vermittelt nun einen stärkeren **Eindruck räumlicher Tiefe**: Beispielsweise werfen Gebäude Schatten entsprechend ihrer Höhe, und Dachflächen erscheinen dem Licht zu- oder abgewandt (wobei auch explizit in OSM erfasste Dachfirste und -kanten (`roof:ridge`, `roof:edge`) berücksichtigt oder alternativ generische Dachformen erzeugt werden). Wo es gemappte Bordsteinkanten gibt, lassen ihre kleinen Schatten – je nach `kerb`-Höhe – die Straßen und Wege leicht vertieft erscheinen und betonen damit die Aufteilung des Straßenraums.
+
+<div class="not-prose my-6 grid grid-cols-2 gap-2">
+  <img src="/images/posts/strassenraumkarte-v2/img01a.jpg" alt="" class="block w-full rounded-sm" loading="lazy" />
+  <img src="/images/posts/strassenraumkarte-v2/img01b.jpg" alt="" class="block w-full rounded-sm" loading="lazy" />
+</div>
+
+Auch **Brücken** heben sich mit einem dezenten Schatten von dem ab, was unter ihnen liegt. Die Karte beachtet nun das `layer`-Konzept von OSM. Brücken, Tunnel und übereinanderliegende **Verkehrsebenen** werden dadurch in der richtigen Reihenfolge zueinander dargestellt.
+
+<div class="not-prose my-6 grid grid-cols-2 gap-2">
+  <img src="/images/posts/strassenraumkarte-v2/img02a.jpg" alt="" class="block w-full rounded-sm" loading="lazy" />
+  <img src="/images/posts/strassenraumkarte-v2/img02b.jpg" alt="" class="block w-full rounded-sm" loading="lazy" />
+</div>
+
+Es gibt ein **neues flächenhaftes Straßen- und Wegemodell**: Fahrbahnen und Wege werden nun konsequent als Flächen verarbeitet und dargestellt. Dadurch lassen sich Wege realistischer texturieren – passend zum Belag (`surface`) und mit Texturen, die am Wegeverlauf ausgerichtet sind.
+
+<div class="not-prose my-6 grid grid-cols-2 gap-2">
+  <img src="/images/posts/strassenraumkarte-v2/img03a.jpg" alt="" class="block w-full rounded-sm" loading="lazy" />
+  <img src="/images/posts/strassenraumkarte-v2/img03b.jpg" alt="" class="block w-full rounded-sm" loading="lazy" />
+</div>
+
+Die Erzeugung einiger **Fahrbahnmarkierungen** wurde verbessert, wie bündige Richtungspfeile und zuverlässigere Haltelinien an Kreuzungen (`area:highway` + `junction`) oder organischer am Straßenverlauf ausgerichtete Markierungen wie Zebrastreifen. Markierte Sperrflächen werden passend zu ihrer Art und Ausrichtung dargestellt.
+
+<div class="not-prose my-6 grid grid-cols-2 gap-2">
+  <img src="/images/posts/strassenraumkarte-v2/img04a.jpg" alt="" class="block w-full rounded-sm" loading="lazy" />
+  <img src="/images/posts/strassenraumkarte-v2/img04b.jpg" alt="" class="block w-full rounded-sm" loading="lazy" />
+</div>
+
+Viele weitere Details wurden ergänzt, etwa schönere **Spielplätze und Spielgeräte** oder entsprechend ihrer Oberflächenfarbe (`colour`/`surface:colour`) eingefärbte **Sportplätze**. **Umlaufsperren** (`barrier=cycle_barrier`) werden je nach Typ und mit passenden Abständen zwischen den Gittern dargestellt.
+
+<div class="not-prose my-6 grid grid-cols-2 gap-2">
+  <img src="/images/posts/strassenraumkarte-v2/img05a.jpg" alt="" class="block w-full rounded-sm" loading="lazy" />
+  <img src="/images/posts/strassenraumkarte-v2/img05b.jpg" alt="" class="block w-full rounded-sm" loading="lazy" />
+</div>
