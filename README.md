@@ -43,7 +43,7 @@ Push to `main`. The GitHub Action (`.github/workflows/deploy.yml`) builds the pa
 
 ## Map and tile releases
 
-Every rendered data state of a map is a "release", e.g. `release01` (jpg, Datenstand 2024-04-02) and `release02` (webp, new renderer, Datenstand 2026-12-02).
+Every rendered data state of a map is a "release", e.g. `release01` (jpg, Datenstand 2024-04-02) and `release02` (webp, new renderer, Datenstand 2026-12-08).
 Each release is one JSON file in `src/content/releases/` (schema: `cms/releasesAstro.ts`). The file name is the release id.
 
 **There is always one latest release per map**: the one with the newest `dataDate`. The map and all old URLs open the latest release; older releases stay available in the layer picker of the map ("Karte wechseln") and via `?map=<release id>`.
