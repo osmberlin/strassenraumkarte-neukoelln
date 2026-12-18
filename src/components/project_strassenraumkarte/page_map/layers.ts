@@ -18,6 +18,8 @@ export type MapLayerConfig = {
   attribution: string
   /** @desc ISO date (YYYY-MM-DD) of the OSM data, only for our own renders */
   dataDate?: string | undefined
+  /** @desc JSON with the current data date, uploaded with tile updates; overrides `dataDate` once loaded */
+  dataDateUrl?: string | undefined
   note?: string | undefined
   /** @desc Old `?map=` values that should open this layer, e.g. `micromap_preview` */
   aliases?: string[] | undefined

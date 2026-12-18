@@ -13,6 +13,8 @@ export const astroReleasesDefinition = defineCollection({
     map: z.enum(['micromap', 'parkingmap', 'debugmap']),
     /** @desc Date of the OSM data used for this render */
     dataDate: z.coerce.date(),
+    /** @desc JSON file next to the tiles with the current data date (`{"dataDate": "YYYY-MM-DD"}`). Tile updates upload it; the layer picker shows its date instead of `dataDate` (which still orders the releases). */
+    dataDateUrl: z.string().url().optional(),
     /** @desc XYZ template, e.g. https://tiles.osm-berlin.org/release01/{z}/{x}/{y}.webp */
     tiles: z.string().includes('{z}/{x}/{y}'),
     minNativeZoom: z.number().int().default(0),

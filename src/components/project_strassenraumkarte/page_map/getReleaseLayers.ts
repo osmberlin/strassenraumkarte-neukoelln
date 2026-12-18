@@ -55,6 +55,7 @@ const loadReleaseLayers = async () => {
       bounds: data.bounds,
       attribution: data.attribution,
       dataDate: data.dataDate.toISOString().slice(0, 10),
+      dataDateUrl: data.dataDateUrl,
       note: data.note,
       aliases: data.aliases,
       // Sorted newest first, so the first release of each map is its latest

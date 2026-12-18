@@ -11,7 +11,7 @@ const maxZoom = 21
 const releaseLayers = await getReleaseLayers()
 ---
 
-<LayoutApp title="Straßenraumkarte Neukölln – OpenStreetMap Verkehrswende" noindex={true}>
+<LayoutApp title="Straßenraumkarte" noindex={true}>
   <StrassenraumkarteMap
     client:only="react"
     layers={[...releaseLayers, ...backgroundLayers]}

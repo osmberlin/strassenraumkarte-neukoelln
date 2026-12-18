@@ -2,6 +2,7 @@
   "map": "micromap",
   "title": "Straßenraumkarte v2",
   "dataDate": "2026-12-08",
+  "dataDateUrl": "https://tiles.osm-berlin.org/strassenraumkarte/v2/meta.json",
   "tiles": "https://tiles.osm-berlin.org/strassenraumkarte/v2/{z}/{x}/{y}.webp",
   "minNativeZoom": 13,
   "maxNativeZoom": 20,

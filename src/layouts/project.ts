@@ -33,8 +33,8 @@ export const project: TProjectConfig = {
   menuNews: true,
   additionalFooterLinks: [],
   meta: {
-    title: 'Straßenraumkarte Neukölln – OpenStreetMap Verkehrswende',
-    description: 'Spezialkarten für Neukölln zum Straßenraum und zur Parkplatzdichte.',
+    title: 'Straßenraumkarte',
+    description: 'Spezialkarten zum Straßenraum und zur Parkplatzdichte auf Basis von OpenStreetMap.',
     imageAlt: 'Ausschnitt der Parkraumkarte Neukölln mit Visualisierung des Flächenverbrauchs.',
     language: 'de',
   },
