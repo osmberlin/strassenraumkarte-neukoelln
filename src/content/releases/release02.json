@@ -8,5 +8,5 @@
   "maxNativeZoom": 20,
   "bounds": [13.229942, 52.418283, 13.542366, 52.582609],
   "aliases": ["micromap_preview"],
-  "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap-Mitwirkende</a>, Bordsteinkanten: OpenStreetMap und Geoportal Berlin / ALKIS."
+  "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap-Mitwirkende</a>"
 }
