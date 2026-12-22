@@ -15,6 +15,8 @@ export type MapLayerConfig = {
   maxNativeZoom: number
   /** @desc Rendered area. No tiles are requested outside and the map stays inside while this layer is shown. */
   bounds: LayerBounds
+  /** @desc Area the map can be moved in, if larger than `bounds` (e.g. to allow z11 on big screens) */
+  maxBounds?: LayerBounds | undefined
   attribution: string
   /** @desc ISO date (YYYY-MM-DD) of the OSM data, only for our own renders */
   dataDate?: string | undefined

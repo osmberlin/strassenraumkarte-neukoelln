@@ -53,6 +53,7 @@ const loadReleaseLayers = async () => {
       minNativeZoom: data.minNativeZoom,
       maxNativeZoom: data.maxNativeZoom,
       bounds: data.bounds,
+      maxBounds: data.maxBounds,
       attribution: data.attribution,
       dataDate: data.dataDate.toISOString().slice(0, 10),
       dataDateUrl: data.dataDateUrl,

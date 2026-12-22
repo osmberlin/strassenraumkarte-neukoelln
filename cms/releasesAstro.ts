@@ -21,6 +21,8 @@ export const astroReleasesDefinition = defineCollection({
     maxNativeZoom: z.number().int().default(20),
     /** @desc [west, south, east, north] of the rendered area. No tiles are requested outside and the map can not be moved outside while this release is shown. */
     bounds: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+    /** @desc [west, south, east, north] the map can be moved in, if larger than `bounds`. MapLibre keeps the whole screen inside, so it stops zooming out once `bounds` is smaller than the screen; a larger area allows lower zooms on big screens (outside `bounds` the map background shows). */
+    maxBounds: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
     /** @desc Short hint shown below the selected release in the layer picker */
     note: z.string().optional(),
     /** @desc Name in the layer picker, e.g. "Straßenraumkarte v2". Default: map name and month ("Straßenraumkarte 2026/10") */

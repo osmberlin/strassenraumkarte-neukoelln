@@ -7,6 +7,7 @@
   "minNativeZoom": 11,
   "maxNativeZoom": 20,
   "bounds": [13.085, 52.336, 13.765, 52.678],
+  "maxBounds": [12.54, 52.2, 14.31, 52.81],
   "aliases": ["micromap_preview"],
   "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap-Mitwirkende</a>"
 }

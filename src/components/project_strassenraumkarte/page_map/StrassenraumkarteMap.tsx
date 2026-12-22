@@ -210,7 +210,7 @@ export const StrassenraumkarteMap = ({ layers, minZoom, maxZoom }: Props) => {
       }}
       minZoom={limits.minZoom - LEAFLET_ZOOM_OFFSET}
       maxZoom={maxZoom - LEAFLET_ZOOM_OFFSET}
-      maxBounds={selectedLayer.bounds}
+      maxBounds={selectedLayer.maxBounds ?? selectedLayer.bounds}
       mapStyle={mapStyle}
       style={{ width: '100%', height: '100%' }}
       // Replaced by our own wheel handling that steps whole zoom levels, see `IntegerZoom`
