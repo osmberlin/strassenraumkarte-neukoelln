@@ -27,11 +27,12 @@ import { $searchParams, type SearchParamsStrassenraumkarte } from './storeStrass
 // Zoom values in Leaflet zoom levels, like in the URL hash
 const fallbackLocation: HashLocation = { zoom: 18, latitude: 52.47379, longitude: 13.44164 }
 
-// Only raster tiles, so the style itself is just a background
+// Only raster tiles, so the style itself is just a background. Same colour as the tile background
+// and boundary fade of the Straßenraumkarte renders (render_tiles.sh --background), so the edge is seamless
 const mapStyle: StyleSpecification = {
   version: 8,
   sources: {},
-  layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#f3f4f6' } }],
+  layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#ededed' } }],
 }
 
 const toLocation = ({ zoom, latitude, longitude }: ViewStateChangeEvent['viewState']) => ({

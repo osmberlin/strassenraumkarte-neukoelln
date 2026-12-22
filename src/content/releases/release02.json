@@ -4,9 +4,9 @@
   "dataDate": "2026-12-08",
   "dataDateUrl": "https://tiles.osm-berlin.org/strassenraumkarte/v2/meta.json",
   "tiles": "https://tiles.osm-berlin.org/strassenraumkarte/v2/{z}/{x}/{y}.webp",
-  "minNativeZoom": 13,
+  "minNativeZoom": 11,
   "maxNativeZoom": 20,
-  "bounds": [13.229942, 52.418283, 13.542366, 52.582609],
+  "bounds": [13.085, 52.336, 13.765, 52.678],
   "aliases": ["micromap_preview"],
   "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap-Mitwirkende</a>"
 }
