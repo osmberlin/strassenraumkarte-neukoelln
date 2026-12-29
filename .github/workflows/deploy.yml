@@ -16,7 +16,7 @@ permissions:
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
 # However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
-  group: "pages"
+  group: 'pages'
   cancel-in-progress: false
 
 jobs:
@@ -28,8 +28,8 @@ jobs:
       - name: Install, build, and upload your site output
         uses: withastro/action@v6
         with:
-          package-manager: bun@latest
-          node-version: "26"
+          package-manager: bun@1.5.0 # same as .bun-version
+          node-version: '26'
 
   deploy:
     needs: build

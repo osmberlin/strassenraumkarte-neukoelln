@@ -23,3 +23,5 @@ _site
 # local agent/editor tooling (launch configs, plans, worktrees)
 .claude/
 .cursor/
+
+*.tsbuildinfo

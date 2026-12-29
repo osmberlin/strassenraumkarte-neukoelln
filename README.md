@@ -35,7 +35,7 @@ Use [Bun](https://bun.sh/) for installs and scripts:
 - `bun install`
 - `bun run dev` – local dev server
 - `bun run build` – static build into `dist/`
-- `bun run check` – type-check, format, lint
+- `bun run check` – type-check, lint, format (Bun ≥ 1.5, Prettier only for `.astro`; config in `bunfig.toml`)
 
 ## Deploy
 

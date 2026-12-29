@@ -1,22 +1,57 @@
-# Copy to project bunfig.toml (local/dev).
-# Docker: Do not COPY this file before the image bun install.
-# Netlify: Install must use bunfig.netlify.toml via BUN_FLAGS instead.
-# @see references/bun-install.md
+# `bun fmt` cannot format Astro files, Prettier does: `prettier.astro.config.mjs`
+# @see https://bun.com/docs/format
+[fmt]
+# A union type that does not fit behind the `=` gets one line per member. The default flavor puts all members
+# on the next line instead when they fit there.
+flavor = "oxfmt"
+printWidth = 100
+semi = false
+singleQuote = true
+sortPackageJson = true
+sortImports = { newlinesBetween = false }
+sortTailwindcss = { stylesheet = "./src/layouts/base.css", functions = [
+  "clsx",
+  "twMerge",
+  "twJoin",
+], attributes = [
+  "sectionClasses",
+] }
+ignorePatterns = ["public/**", "mapstyle/**", "**/*.md", "**/*.mdx"]
 
-# Supply-chain cooldown — only install versions published at least N seconds ago.
-# @see https://bun.com/docs/runtime/bunfig#install-minimumreleaseage
 [install]
-minimumReleaseAge = 432000 # 5 days (5 × 24 × 60 × 60 seconds)
-minimumReleaseAgeExcludes = [
-  "typescript",
-  "@typescript/typescript-darwin-arm64",
-  "@typescript/typescript-linux-x64",
-]
-
-# Global virtual store — install once, link everywhere (requires isolated linker). Local/dev only.
-# Reinstall after changing linker/store: rm -rf node_modules && bun install
-# Vite dev: server.fs.allow — @see references/bun-install.md
-# Phantom deps inside third-party packages: trustedDependencies / patch — @see references/bun-install.md
+# 5 days
+# @see https://bun.com/docs/runtime/bunfig#install-minimumreleaseage
+minimumReleaseAge = 432000
+minimumReleaseAgeExcludes = ["@types/bun", "bun-types", "typescript", "@typescript/typescript-*"]
+# Reinstall after changing these two: rm -rf node_modules && bun install
 # @see https://bun.com/docs/pm/global-store
 linker = "isolated"
 globalStore = true
+
+# Runs tools with a Node shebang (Astro, Prettier) on Bun in every `bun run <script>`.
+# `bunx` ignores this setting and needs the flag: `bunx --bun astro`.
+[run]
+bun = true
+
+# Covers JS and TS. Astro files are checked by `astro check`, `bun lint` cannot read them.
+# `bun lint --doctor` shows which rules run.
+# @see https://bun.com/docs/lint
+[lint]
+ignorePatterns = ["public/**", "mapstyle/**"]
+
+# Bun's defaults leave out the React Compiler rules (`react-hooks/purity`, …), which are in this category
+[lint.categories]
+correctness = "warn"
+
+[lint.rules]
+"typescript/switch-exhaustiveness-check" = "error"
+"react/unsupported-syntax" = "error"
+"no-undef" = "off" # `bun check` finds these
+"no-unused-vars" = "off"
+# On in Bun's defaults, but not part of our rules
+"react-hooks/exhaustive-deps" = "off"
+"typescript/no-floating-promises" = "off"
+"typescript/unbound-method" = "off"
+"typescript/ban-ts-comment" = "off"
+"prefer-const" = "off"
+"typescript/no-explicit-any" = "off"
