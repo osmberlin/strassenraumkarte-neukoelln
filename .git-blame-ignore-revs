@@ -1,0 +1,5 @@
+# Commits that only reformat code. GitHub skips them in the blame view by itself; locally:
+# `git blame --ignore-revs-file .git-blame-ignore-revs <file>`
+
+# Dev: Format the files with bun fmt
+8aed29fd343490ebcc0e1193327b1c1dee701b83
