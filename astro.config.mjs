@@ -1,12 +1,12 @@
+import { homedir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { unified } from '@astrojs/markdown-remark'
 import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
-import { homedir } from 'node:os'
-import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 
 const appRoot = fileURLToPath(new URL('.', import.meta.url))
 
@@ -48,7 +48,8 @@ export default defineConfig({
     '/posts/2022-01-17-parkraumkarte-verschoben': '/posts/2022-07-01-parkraumkarte-verschoben',
     '/posts/2021-03-10-parkraumanalyse':
       'https://parkraum.osm-verkehrswende.org/posts/2021-03-10-parkraumanalyse',
-    '/posts/2021-03-13-opendata': 'https://parkraum.osm-verkehrswende.org/posts/2021-03-13-opendata',
+    '/posts/2021-03-13-opendata':
+      'https://parkraum.osm-verkehrswende.org/posts/2021-03-13-opendata',
     '/posts/2021-03-17-parkplatzanalyse-vorgehen':
       'https://parkraum.osm-verkehrswende.org/posts/2021-03-17-parkplatzanalyse-vorgehen',
     '/posts/2021-06-08-vortrag-fossgis':

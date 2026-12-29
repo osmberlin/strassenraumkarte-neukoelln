@@ -34,7 +34,8 @@ export const project: TProjectConfig = {
   additionalFooterLinks: [],
   meta: {
     title: 'Straßenraumkarte',
-    description: 'Spezialkarten zum Straßenraum und zur Parkplatzdichte auf Basis von OpenStreetMap.',
+    description:
+      'Spezialkarten zum Straßenraum und zur Parkplatzdichte auf Basis von OpenStreetMap.',
     imageAlt: 'Ausschnitt der Parkraumkarte Neukölln mit Visualisierung des Flächenverbrauchs.',
     language: 'de',
   },

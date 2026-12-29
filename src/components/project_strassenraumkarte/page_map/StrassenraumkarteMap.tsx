@@ -5,22 +5,22 @@ import {
   AttributionControl,
   Layer,
   Map,
+  type MapEvent,
   NavigationControl,
   Source,
-  useMap,
-  type MapEvent,
   type StyleSpecification,
+  useMap,
   type ViewStateChangeEvent,
 } from 'react-map-gl/maplibre'
 import {
   clampLocation,
+  type HashLocation,
   LEAFLET_ZOOM_OFFSET,
+  type MapLimits,
   parseHash,
   replaceHash,
-  type HashLocation,
-  type MapLimits,
 } from './hash'
-import { layerMinZoom, resolveLayer, type MapLayerConfig } from './layers'
+import { layerMinZoom, type MapLayerConfig, resolveLayer } from './layers'
 import { Overlay } from './Overlay'
 import { $searchParams, type SearchParamsStrassenraumkarte } from './storeStrassenraumkarte'
 
